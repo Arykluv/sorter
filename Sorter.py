@@ -1,7 +1,7 @@
 import os
 import shutil
 
-# File categories
+
 FILE_TYPES = {
     'Images': ['.png', '.jpg', '.jpeg', '.gif', '.bmp', '.svg'],
     'Videos': ['.mp4', '.mkv', '.mov', '.avi'],
@@ -49,3 +49,4 @@ def organize_current_folder():
 
 if __name__ == "__main__":
     organize_current_folder()
+
