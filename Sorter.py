@@ -12,18 +12,22 @@ FILE_TYPES = {
 }
 
 def organize_current_folder():
-    folder_path = os.getcwd() 
-    
+    folder_path = os.getcwd()
+    script_name = os.path.basename(__file__)  
+
     print(f"Organizing files in: {folder_path}")
 
     for item in os.listdir(folder_path):
         item_path = os.path.join(folder_path, item)
 
-        # ❌ Skip folders
         if os.path.isdir(item_path):
             continue
 
-        # Get extension
+        
+        if item == script_name:
+            continue
+
+        
         _, ext = os.path.splitext(item)
         ext = ext.lower()
 
@@ -44,9 +48,5 @@ def organize_current_folder():
             other_folder = os.path.join(folder_path, "Others")
             os.makedirs(other_folder, exist_ok=True)
             shutil.move(item_path, os.path.join(other_folder, item))
-
-    print("✔ Done! Folder organized successfully.")
-
 if __name__ == "__main__":
     organize_current_folder()
-
